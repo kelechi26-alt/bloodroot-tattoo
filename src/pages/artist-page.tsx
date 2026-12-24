@@ -1,9 +1,10 @@
-import { ArrowLeft, ExternalLink, FileCheck2, Mail } from "lucide-react";
+import { ArrowLeft, FileCheck2, Globe, Mail } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 
 import { ArtistGallery } from "@/components/artists/artist-gallery";
+import { NewClientForm } from "@/components/artists/new-client-form";
 import { InstagramIcon } from "@/components/icons/instagram-icon";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { getArtistBySlug } from "@/data/artists";
 import { STUDIO } from "@/data/studio";
@@ -18,7 +19,8 @@ export const ArtistPage = () => {
   }
 
   return (
-    <div className="pt-20">
+    <div className="pt-16">
+      <title>{`${artist.name} | ${STUDIO.name}`}</title>
       <section className="relative overflow-hidden border-b border-border/60 bg-card/40 py-12 sm:py-16">
         <div
           aria-hidden="true"
@@ -44,7 +46,7 @@ export const ArtistPage = () => {
             <div className="size-40 shrink-0 overflow-hidden rounded-full border-2 border-primary/75 bg-muted shadow-lg ring-4 ring-primary/15 sm:size-52">
               <img
                 alt={`Portrait of tattoo artist ${artist.name}`}
-                className="size-full object-cover"
+                className="size-full object-cover object-[50%_25%]"
                 src={artist.profileImage}
               />
             </div>
@@ -52,6 +54,9 @@ export const ArtistPage = () => {
             <div className="flex flex-1 flex-col items-center gap-4 md:items-start">
               <p className="text-xs font-medium tracking-widest text-primary uppercase">
                 Resident Artist &bull; {STUDIO.cityState}
+                {artist.pronouns === undefined ? null : (
+                  <span className="normal-case"> &bull; {artist.pronouns}</span>
+                )}
               </p>
               <h1 className="font-heading text-4xl font-medium tracking-tight text-foreground sm:text-5xl">
                 {artist.name}
@@ -61,73 +66,84 @@ export const ArtistPage = () => {
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2 md:justify-start">
-                <Button
-                  nativeButton={false}
-                  render={
-                    <a
-                      aria-label={`Book with ${artist.name} on Instagram`}
-                      href={artist.instagramUrl}
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    />
-                  }
-                  radius="pill"
-                  size="lg"
+                <a
+                  className={buttonVariants({
+                    radius: "pill",
+                    size: "lg",
+                    variant:
+                      artist.emailBooking === undefined ? "default" : "outline",
+                  })}
+                  href={artist.instagramUrl}
+                  rel="noopener noreferrer"
+                  target="_blank"
                 >
                   <InstagramIcon data-icon="inline-start" />
-                  <span>Book on Instagram</span>
-                </Button>
-
-                {artist.bookingFormUrl === undefined ? null : (
-                  <Button
-                    nativeButton={false}
-                    render={
-                      <a
-                        aria-label={`${artist.name}'s ${artist.bookingFormLabel ?? "New Client Form"}`}
-                        href={artist.bookingFormUrl}
-                        rel="noopener noreferrer"
-                        target="_blank"
-                      />
-                    }
-                    radius="pill"
-                    size="lg"
-                    variant="secondary"
+                  <span>
+                    {artist.emailBooking === undefined
+                      ? "Book on Instagram"
+                      : artist.instagramHandle}
+                  </span>
+                </a>
+                {artist.website === undefined ? null : (
+                  <a
+                    className={buttonVariants({
+                      radius: "pill",
+                      size: "lg",
+                      variant: "outline",
+                    })}
+                    href={`https://${artist.website}/`}
+                    rel="noopener noreferrer"
+                    target="_blank"
                   >
-                    <span>{artist.bookingFormLabel ?? "New Client Form"}</span>
-                    <ExternalLink data-icon="inline-end" />
-                  </Button>
+                    <Globe data-icon="inline-start" />
+                    <span>{artist.website}</span>
+                  </a>
                 )}
-
-                <Button
-                  nativeButton={false}
-                  render={
-                    <a
-                      aria-label={`Email ${artist.name}`}
-                      href={`mailto:${artist.email}`}
-                    />
-                  }
-                  radius="pill"
-                  size="lg"
-                  variant="outline"
+                <NewClientForm artist={artist} />
+                <a
+                  className={buttonVariants({
+                    radius: "pill",
+                    size: "lg",
+                    variant:
+                      artist.emailBooking === undefined ? "outline" : "default",
+                  })}
+                  href={`mailto:${artist.email}`}
                 >
                   <Mail data-icon="inline-start" />
                   <span>{artist.email}</span>
-                </Button>
+                </a>
               </div>
+              {artist.emailBooking === undefined ? null : (
+                <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                  {artist.emailBooking.instructions}{" "}
+                  <a
+                    className="text-primary underline underline-offset-4 hover:text-foreground"
+                    href={artist.emailBooking.detailsUrl}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    Booking details
+                  </a>
+                </p>
+              )}
             </div>
           </div>
         </div>
       </section>
 
-      <ArtistGallery artistName={artist.name} items={artist.portfolio} />
+      <ArtistGallery
+        artistName={artist.name}
+        items={artist.portfolio}
+        key={artist.slug}
+      />
 
       <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
         <Separator className="mb-8" />
         <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-border bg-card/70 p-6 sm:flex-row sm:items-center">
           <div className="flex flex-col gap-1">
-            <h3 className="font-heading text-lg font-medium text-foreground">
+            <h2 className="font-heading text-lg font-medium text-foreground">
               Already booked with {artist.name}?
-            </h3>
+            </h2>
             <p className="text-sm text-muted-foreground">
               Complete the Bloodroot Tattoo Collective digital consent form
               before your session.
