@@ -1,47 +1,20 @@
 import type { SVGProps } from "react";
 
-import {
-  MAIN_WORDMARK_NODES,
-  SUBHEADING_NODES,
-} from "@/components/hero/vine-artwork-data";
+import { STUDIO } from "@/data/studio";
+import { cn } from "@/lib/utils";
 
+// Frame the lettering inside the supplied JPEG without its wide black margins.
 export const BloodrootWordmark = ({
   className,
   ...props
 }: SVGProps<SVGSVGElement>) => (
   <svg
-    aria-label="Bloodroot Tattoo Collective"
-    className={className}
+    aria-label={STUDIO.name}
+    className={cn("mix-blend-screen", className)}
     role="img"
-    viewBox="390 880 1280 300"
-    xmlns="http://www.w3.org/2000/svg"
+    viewBox="352 241 576 144"
     {...props}
   >
-    <g fill="currentColor">
-      {MAIN_WORDMARK_NODES.map((node, idx) => (
-        <path d={node.attrs.d} key={node.attrs.id ?? `m-${idx}`} />
-      ))}
-      {SUBHEADING_NODES.map((node, idx) => {
-        const key = node.attrs.id ?? `s-${idx}`;
-
-        if (node.tag === "rect") {
-          return (
-            <rect
-              height={node.attrs.height}
-              key={key}
-              width={node.attrs.width}
-              x={node.attrs.x}
-              y={node.attrs.y}
-            />
-          );
-        }
-
-        if (node.tag === "polygon") {
-          return <polygon key={key} points={node.attrs.points} />;
-        }
-
-        return <path d={node.attrs.d} key={key} />;
-      })}
-    </g>
+    <image height="592" href="/bloodroot-logo.jpg" width="1280" />
   </svg>
 );

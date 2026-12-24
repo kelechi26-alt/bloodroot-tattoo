@@ -1,6 +1,7 @@
 import { Compass, ExternalLink, MapPin } from "lucide-react";
 
 import { InstagramIcon } from "@/components/icons/instagram-icon";
+import { StudioAddress } from "@/components/layout/studio-address";
 import { BloodrootWordmark } from "@/components/logo/bloodroot-wordmark";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -9,15 +10,12 @@ import { STUDIO } from "@/data/studio";
 const COPYRIGHT_YEAR = new Date().getFullYear();
 
 export const Footer = () => (
-  <footer className="safe-bottom border-t border-border bg-card/60 py-12 sm:py-16">
-    <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 sm:px-6 lg:px-8">
+  <footer className="border-t border-border bg-card/60 py-12 sm:py-16">
+    <div className="safe-bottom mx-auto flex max-w-6xl flex-col gap-10 px-4 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
         <div className="flex flex-col gap-4">
           <BloodrootWordmark className="h-9 w-auto self-start text-foreground" />
-          <div className="flex flex-col gap-1 text-sm text-muted-foreground">
-            <p className="font-medium text-foreground">{STUDIO.addressLine1}</p>
-            <p>{STUDIO.addressLine2}</p>
-          </div>
+          <StudioAddress />
           <div className="flex flex-wrap items-center gap-2.5">
             <Button
               nativeButton={false}

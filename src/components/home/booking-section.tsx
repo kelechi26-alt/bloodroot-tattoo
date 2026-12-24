@@ -6,6 +6,7 @@ import {
   MapPin,
 } from "lucide-react";
 
+import { StudioAddress } from "@/components/layout/studio-address";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -20,13 +21,13 @@ import { STUDIO } from "@/data/studio";
 const BOOKING_STEPS = [
   {
     description:
-      "Browse Kelechi, Alex, and Jameson's portfolios above to find the style that fits your piece.",
+      "Explore our artists’ profiles and recent work to find the style that fits your piece.",
     step: "01",
     title: "Choose Your Artist",
   },
   {
     description:
-      "Message your artist directly on Instagram or by email—or use Jameson's New Client Contact Form—with placement, rough size, and reference ideas.",
+      "Share your idea, placement, size, and references with your artist. Use Jameson's new client form or email Rocky for bookings. Contact Kelechi and Alex by email or Instagram.",
     step: "02",
     title: "Inquire Directly",
   },
@@ -126,13 +127,11 @@ export const BookingSection = () => (
                 Visit the Studio
               </span>
             </div>
-            <CardTitle size="lg">{STUDIO.addressLine1}</CardTitle>
-            <CardDescription>{STUDIO.addressLine2}</CardDescription>
+            <StudioAddress className="font-heading text-2xl leading-snug tracking-tight" />
           </CardHeader>
           <CardContent>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Located near Morgantown Municipal Airport. Appointment-only
-              private collective—watch{" "}
+              We’re near Morgantown Municipal Airport. Follow{" "}
               <a
                 className="text-foreground underline decoration-primary/60 underline-offset-4 transition-colors hover:text-primary"
                 href={STUDIO.instagramUrl}
@@ -141,7 +140,7 @@ export const BookingSection = () => (
               >
                 {STUDIO.instagramHandle}
               </a>{" "}
-              for seasonal flash walk-in dates.
+              for flash event dates.
             </p>
           </CardContent>
           <CardFooter>

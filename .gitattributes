@@ -1,0 +1,6 @@
+# Match the formatter on Windows and in CI.
+* text=auto eol=lf
+*.jpg binary
+*.webp binary
+*.mp4 binary
+*.png binary
